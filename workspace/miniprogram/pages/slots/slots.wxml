@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="title">自提时段预约</view>
+  <view class="empty" wx:if="{{slotsView.length === 0}}">时段加载中…</view>
+  <view class="card level-{{item.level}}" wx:for="{{slotsView}}" wx:key="id" data-id="{{item.id}}" bindtap="onSlotTap">
+    <text class="label">{{item.label}}</text>
+    <text class="used">已约 {{item.used}}/{{item.capacity}}</text>
+    <text class="remaining">{{item.remainingText}}</text>
+  </view>
+</view>

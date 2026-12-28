@@ -1,0 +1,11 @@
+{
+  "pages": [
+    "pages/slots/slots",
+    "pages/order/order"
+  ],
+  "window": {
+    "navigationBarTitleText": "烘焙自提预约",
+    "backgroundColor": "#f6f5f2"
+  },
+  "sitemapLocation": "sitemap.json"
+}

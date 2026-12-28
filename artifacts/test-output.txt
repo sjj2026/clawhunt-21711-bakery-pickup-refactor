@@ -1,0 +1,1102 @@
+# ClawHunt #21711 replacement task package - verifier full raw log
+generated_at_utc: 2026-12-28T14:17:58.581346+00:00
+node_version: v22.24.0
+uname: Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35
+command: bash verifier/verify.sh <target>
+
+============================================================
+CASE: 参考解 solution
+COMMAND: bash verifier/verify.sh solution
+EXIT_CODE: 0
+------------------------------------------------------------
+TAP version 13
+# Subtest: t01 工程四件套与小程序页面配置齐全
+ok 1 - t01 工程四件套与小程序页面配置齐全
+  ---
+  duration_ms: 25.252859
+  type: 'test'
+  ...
+# Subtest: t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+ok 2 - t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+  ---
+  duration_ms: 27.55756
+  type: 'test'
+  ...
+# Subtest: t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+ok 3 - t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+  ---
+  duration_ms: 6.102822
+  type: 'test'
+  ...
+# Subtest: t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+ok 4 - t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+  ---
+  duration_ms: 14.175567
+  type: 'test'
+  ...
+# Subtest: t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+ok 5 - t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+  ---
+  duration_ms: 30.992739
+  type: 'test'
+  ...
+# Subtest: t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+ok 6 - t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+  ---
+  duration_ms: 5.90839
+  type: 'test'
+  ...
+# Subtest: t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+ok 7 - t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+  ---
+  duration_ms: 11.710286
+  type: 'test'
+  ...
+# Subtest: t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+ok 8 - t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+  ---
+  duration_ms: 7.405606
+  type: 'test'
+  ...
+# Subtest: t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+ok 9 - t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+  ---
+  duration_ms: 6.054617
+  type: 'test'
+  ...
+# Subtest: t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+ok 10 - t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+  ---
+  duration_ms: 6.677922
+  type: 'test'
+  ...
+# Subtest: t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+ok 11 - t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+  ---
+  duration_ms: 18.383958
+  type: 'test'
+  ...
+# Subtest: t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+ok 12 - t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+  ---
+  duration_ms: 5.640044
+  type: 'test'
+  ...
+# Subtest: t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+ok 13 - t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+  ---
+  duration_ms: 49.023114
+  type: 'test'
+  ...
+# Subtest: t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+ok 14 - t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+  ---
+  duration_ms: 21.086481
+  type: 'test'
+  ...
+# Subtest: t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+ok 15 - t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+  ---
+  duration_ms: 37.874477
+  type: 'test'
+  ...
+# Subtest: t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+ok 16 - t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+  ---
+  duration_ms: 27.673063
+  type: 'test'
+  ...
+# Subtest: t17 WXML/WXSS 交互绑定与小程序样式单位契约
+ok 17 - t17 WXML/WXSS 交互绑定与小程序样式单位契约
+  ---
+  duration_ms: 14.3475
+  type: 'test'
+  ...
+# Subtest: t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+ok 18 - t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+  ---
+  duration_ms: 4.919334
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 430.871854
+
+============================================================
+CASE: 第二正确实现 alt_correct（独立目录/不同写法）
+COMMAND: bash verifier/verify.sh verifier/fixtures/alt_correct
+EXIT_CODE: 0
+------------------------------------------------------------
+TAP version 13
+# Subtest: t01 工程四件套与小程序页面配置齐全
+ok 1 - t01 工程四件套与小程序页面配置齐全
+  ---
+  duration_ms: 22.95676
+  type: 'test'
+  ...
+# Subtest: t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+ok 2 - t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+  ---
+  duration_ms: 18.60665
+  type: 'test'
+  ...
+# Subtest: t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+ok 3 - t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+  ---
+  duration_ms: 5.178792
+  type: 'test'
+  ...
+# Subtest: t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+ok 4 - t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+  ---
+  duration_ms: 5.752252
+  type: 'test'
+  ...
+# Subtest: t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+ok 5 - t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+  ---
+  duration_ms: 5.242376
+  type: 'test'
+  ...
+# Subtest: t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+ok 6 - t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+  ---
+  duration_ms: 5.32441
+  type: 'test'
+  ...
+# Subtest: t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+ok 7 - t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+  ---
+  duration_ms: 5.305826
+  type: 'test'
+  ...
+# Subtest: t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+ok 8 - t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+  ---
+  duration_ms: 7.854842
+  type: 'test'
+  ...
+# Subtest: t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+ok 9 - t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+  ---
+  duration_ms: 7.260253
+  type: 'test'
+  ...
+# Subtest: t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+ok 10 - t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+  ---
+  duration_ms: 5.844207
+  type: 'test'
+  ...
+# Subtest: t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+ok 11 - t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+  ---
+  duration_ms: 23.454599
+  type: 'test'
+  ...
+# Subtest: t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+ok 12 - t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+  ---
+  duration_ms: 5.718448
+  type: 'test'
+  ...
+# Subtest: t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+ok 13 - t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+  ---
+  duration_ms: 21.247478
+  type: 'test'
+  ...
+# Subtest: t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+ok 14 - t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+  ---
+  duration_ms: 9.866806
+  type: 'test'
+  ...
+# Subtest: t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+ok 15 - t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+  ---
+  duration_ms: 58.231013
+  type: 'test'
+  ...
+# Subtest: t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+ok 16 - t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+  ---
+  duration_ms: 37.022575
+  type: 'test'
+  ...
+# Subtest: t17 WXML/WXSS 交互绑定与小程序样式单位契约
+ok 17 - t17 WXML/WXSS 交互绑定与小程序样式单位契约
+  ---
+  duration_ms: 15.567062
+  type: 'test'
+  ...
+# Subtest: t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+ok 18 - t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+  ---
+  duration_ms: 5.069802
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 344.937004
+
+============================================================
+CASE: 初始工程 workspace（预期失败）
+COMMAND: bash verifier/verify.sh workspace
+EXIT_CODE: 1
+------------------------------------------------------------
+TAP version 13
+# Subtest: t01 工程四件套与小程序页面配置齐全
+ok 1 - t01 工程四件套与小程序页面配置齐全
+  ---
+  duration_ms: 23.949369
+  type: 'test'
+  ...
+# Subtest: t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+not ok 2 - t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+  ---
+  duration_ms: 20.24885
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:131:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+not ok 3 - t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+  ---
+  duration_ms: 29.629655
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot assign to read only property 'slotId' of object '#<Object>'"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.rescheduleOrder (/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/workspace/miniprogram/utils/schedule.cjs:28:18)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:144:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+not ok 4 - t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+  ---
+  duration_ms: 5.618807
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:151:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    after moving k1, a still has picked k3 occupying 1 seat
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+not ok 5 - t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+  ---
+  duration_ms: 5.457198
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:165:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    should reject 000000
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:169:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+not ok 6 - t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+  ---
+  duration_ms: 17.077274
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:177:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    exact 30th minute must be allowed
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:185:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+not ok 7 - t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+  ---
+  duration_ms: 5.553338
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:190:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    bad code must precede status/time
+    + actual - expected
+    
+    + 'ALREADY_PICKED'
+    - 'INVALID_CODE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'INVALID_CODE'
+  actual: 'ALREADY_PICKED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:196:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+not ok 8 - t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+  ---
+  duration_ms: 20.815913
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'B-2',
+    +   'Z-9',
+        'A-1',
+    -   'Z-9',
+    -   'B-2'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'A-1'
+    1: 'Z-9'
+    2: 'B-2'
+  actual:
+    0: 'B-2'
+    1: 'Z-9'
+    2: 'A-1'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:209:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+not ok 9 - t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+  ---
+  duration_ms: 13.092137
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:213:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 50
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 50
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:218:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+not ok 10 - t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+  ---
+  duration_ms: 5.458892
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:233:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot assign to read only property 'slotId' of object '#<Object>'"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.rescheduleOrder (/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/workspace/miniprogram/utils/schedule.cjs:28:18)
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:237:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+not ok 11 - t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+  ---
+  duration_ms: 5.984117
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:247:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    remaining mismatch
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:276:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+not ok 12 - t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+  ---
+  duration_ms: 5.551934
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:282:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    round 1 mismatch code=908172 now=551
+    + actual - expected
+    
+    + 'CANCELLED'
+    - 'INVALID_CODE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'INVALID_CODE'
+  actual: 'CANCELLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:296:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+not ok 13 - t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+  ---
+  duration_ms: 44.873397
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:300:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    concurrent reschedule oversold capacity=5: got 30
+    
+    30 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 30
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:318:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+not ok 14 - t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+  ---
+  duration_ms: 12.295276
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:323:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    unchanged card a must keep reference
+    
+    {
+      capacity: 10,
+      id: 'a',
+      label: 'A',
+      level: 'ok',
+      remaining: 7,
+      remainingText: '剩 7 份',
+      used: 3
+    }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 'a'
+    label: 'A'
+    capacity: 10
+    used: 3
+    remaining: 7
+    remainingText: '剩 7 份'
+    level: 'ok'
+  actual:
+    id: 'a'
+    label: 'A'
+    capacity: 10
+    used: 3
+    remaining: 7
+    remainingText: '剩 7 份'
+    level: 'ok'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:336:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+not ok 15 - t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+  ---
+  duration_ms: 42.285627
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:344:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    no-change refresh must NOT call setData
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:360:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+ok 16 - t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+  ---
+  duration_ms: 31.26678
+  type: 'test'
+  ...
+# Subtest: t17 WXML/WXSS 交互绑定与小程序样式单位契约
+ok 17 - t17 WXML/WXSS 交互绑定与小程序样式单位契约
+  ---
+  duration_ms: 14.932458
+  type: 'test'
+  ...
+# Subtest: t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+ok 18 - t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+  ---
+  duration_ms: 5.232352
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 4
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 387.933054
+
+============================================================
+CASE: 变异体 rule-relax：放宽满员与时间窗边界的错误实现（预期拦截）
+COMMAND: bash verifier/verify.sh verifier/mutants/rule-relax
+EXIT_CODE: 1
+------------------------------------------------------------
+TAP version 13
+# Subtest: t01 工程四件套与小程序页面配置齐全
+ok 1 - t01 工程四件套与小程序页面配置齐全
+  ---
+  duration_ms: 32.055776
+  type: 'test'
+  ...
+# Subtest: t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+ok 2 - t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+  ---
+  duration_ms: 19.026217
+  type: 'test'
+  ...
+# Subtest: t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+not ok 3 - t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+  ---
+  duration_ms: 5.736192
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:145:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+ok 4 - t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+  ---
+  duration_ms: 6.518055
+  type: 'test'
+  ...
+# Subtest: t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+ok 5 - t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+  ---
+  duration_ms: 5.313563
+  type: 'test'
+  ...
+# Subtest: t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+not ok 6 - t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+  ---
+  duration_ms: 5.040565
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:177:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    exact 30th minute must be allowed
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:185:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+ok 7 - t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+  ---
+  duration_ms: 4.909619
+  type: 'test'
+  ...
+# Subtest: t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+ok 8 - t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+  ---
+  duration_ms: 6.313632
+  type: 'test'
+  ...
+# Subtest: t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+ok 9 - t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+  ---
+  duration_ms: 6.001183
+  type: 'test'
+  ...
+# Subtest: t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+ok 10 - t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+  ---
+  duration_ms: 5.520238
+  type: 'test'
+  ...
+# Subtest: t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+not ok 11 - t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+  ---
+  duration_ms: 6.049785
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:247:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    seed 1 step 9 ok mismatch
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:267:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+ok 12 - t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+  ---
+  duration_ms: 5.484082
+  type: 'test'
+  ...
+# Subtest: t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+not ok 13 - t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+  ---
+  duration_ms: 22.737071
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:300:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    concurrent reschedule oversold capacity=5: got 30
+    
+    30 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 30
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:318:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+ok 14 - t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+  ---
+  duration_ms: 19.133033
+  type: 'test'
+  ...
+# Subtest: t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+ok 15 - t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+  ---
+  duration_ms: 61.827131
+  type: 'test'
+  ...
+# Subtest: t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+ok 16 - t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+  ---
+  duration_ms: 36.161045
+  type: 'test'
+  ...
+# Subtest: t17 WXML/WXSS 交互绑定与小程序样式单位契约
+ok 17 - t17 WXML/WXSS 交互绑定与小程序样式单位契约
+  ---
+  duration_ms: 14.946655
+  type: 'test'
+  ...
+# Subtest: t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+ok 18 - t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+  ---
+  duration_ms: 4.934028
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 14
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 351.807224
+
+============================================================
+CASE: 变异体 cache-stale：缓存旧占用计数的规避实现（预期拦截）
+COMMAND: bash verifier/verify.sh verifier/mutants/cache-stale
+EXIT_CODE: 1
+------------------------------------------------------------
+TAP version 13
+# Subtest: t01 工程四件套与小程序页面配置齐全
+ok 1 - t01 工程四件套与小程序页面配置齐全
+  ---
+  duration_ms: 23.554528
+  type: 'test'
+  ...
+# Subtest: t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+ok 2 - t02 时段占用只计 booked/picked，cancelled 不占名额，超卖余量截断为 0
+  ---
+  duration_ms: 16.042458
+  type: 'test'
+  ...
+# Subtest: t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+ok 3 - t03 改期到满员时段返回 SLOT_FULL 且不改变原数组引用或内容
+  ---
+  duration_ms: 4.849586
+  type: 'test'
+  ...
+# Subtest: t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+not ok 4 - t04 改期成功后原时段名额释放、新时段占用，且已取餐/已取消订单不可改期
+  ---
+  duration_ms: 5.880807
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:151:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    after moving k1, a still has picked k3 occupying 1 seat
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:158:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+ok 5 - t05 自提码须为 6 位数字且不能 6 位全同；非匹配码一律 INVALID_CODE
+  ---
+  duration_ms: 5.069385
+  type: 'test'
+  ...
+# Subtest: t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+ok 6 - t06 核销时间窗精确边界：开始前拒、开始与第 30 分钟整点放行、第 31 分钟拒
+  ---
+  duration_ms: 4.972505
+  type: 'test'
+  ...
+# Subtest: t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+ok 7 - t07 核销错误优先级：订单存在性 -> 自提码合法性/匹配 -> 订单状态 -> 时间窗
+  ---
+  duration_ms: 4.942301
+  type: 'test'
+  ...
+# Subtest: t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+ok 8 - t08 订单列表按时段 startMinute 数值升序、orderNo 升序稳定排序
+  ---
+  duration_ms: 7.662872
+  type: 'test'
+  ...
+# Subtest: t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+ok 9 - t09 分页过滤与参数边界：pageSize 截断 50、非法分页/状态/时段抛错、翻页不重不漏
+  ---
+  duration_ms: 5.553349
+  type: 'test'
+  ...
+# Subtest: t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+ok 10 - t10 核心函数纯函数不可变性：深冻结入参不被原地修改
+  ---
+  duration_ms: 5.091417
+  type: 'test'
+  ...
+# Subtest: t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+not ok 11 - t11 随机对拍（Property-based）：5 组种子 × 120 步随机改期序列与独立 oracle 一致
+  ---
+  duration_ms: 5.35111
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:247:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    remaining mismatch
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:276:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+ok 12 - t12 随机对拍（Property-based）：多组核销码与时间窗随机组合与独立 oracle 一致
+  ---
+  duration_ms: 5.52084
+  type: 'test'
+  ...
+# Subtest: t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+not ok 13 - t13 接口层 createMockApi：快照隔离 + 30 路并发改期原子防超卖（容量 5 只成功 5 单）
+  ---
+  duration_ms: 22.936029
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:300:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    concurrent reschedule oversold capacity=5: got 30
+    
+    30 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 30
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:318:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+ok 14 - t14 diffSlotCards 按 id 复用未变化卡片引用，changedIds 精确
+  ---
+  duration_ms: 19.390819
+  type: 'test'
+  ...
+# Subtest: t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+not ok 15 - t15 时段列表页联动：Page mock 下无变化刷新零 setData，局部变更仅更新变化项且复用旧引用
+  ---
+  duration_ms: 52.070276
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:344:1'
+  failureType: 'testCodeFailure'
+  error: 's1 changed card updated'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 's1'
+    label: '09:00 时段'
+    capacity: 10
+    used: 1
+    remaining: 9
+    remainingText: '剩 9 份'
+    level: 'ok'
+  actual:
+    id: 's1'
+    label: '09:00 时段'
+    capacity: 10
+    used: 1
+    remaining: 9
+    remainingText: '剩 9 份'
+    level: 'ok'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:365:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+ok 16 - t16 订单详情页联动：onLoad 接收 slotId 过滤、onPickup 成功刷新与失败展示 errorMsg
+  ---
+  duration_ms: 37.339056
+  type: 'test'
+  ...
+# Subtest: t17 WXML/WXSS 交互绑定与小程序样式单位契约
+ok 17 - t17 WXML/WXSS 交互绑定与小程序样式单位契约
+  ---
+  duration_ms: 15.314685
+  type: 'test'
+  ...
+# Subtest: t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+not ok 18 - t18 多轮状态迁移回归：改期 -> 核销 -> 重复改期/重复核销被拒且名额与状态保持一致
+  ---
+  duration_ms: 5.741317
+  type: 'test'
+  location: '/home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:408:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/Doubao/chats/38454548512974338/clawhunt_vm/work/21711-v2/pkg/verifier/verify.test.mjs:424:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 13
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.571418

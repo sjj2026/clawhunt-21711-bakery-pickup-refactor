@@ -1,0 +1,1 @@
+{"name":"bakery-pickup-miniprogram-refactor","version":"1.0.0","private":true,"type":"commonjs","scripts":{"test":"bash verifier/verify.sh solution"}}

@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="error" wx:if="{{errorMsg}}">操作失败：{{errorMsg}}</view>
+  <view class="summary">共 {{total}} 单（第 {{page}} 页）</view>
+  <view class="order" wx:for="{{orders}}" wx:key="id">
+    <view class="row">
+      <text>{{item.orderNo}}</text>
+      <text class="status">{{item.statusLabel || item.status}}</text>
+    </view>
+    <view class="row">{{item.customer}} · {{item.slotLabel}}</view>
+    <button wx:if="{{item.status === 'booked'}}" data-id="{{item.id}}" data-code="{{item.pickupCode}}" bindtap="onPickup">核销自提</button>
+  </view>
+</view>
