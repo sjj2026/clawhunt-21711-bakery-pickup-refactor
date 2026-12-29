@@ -133,3 +133,10 @@ bash verifier/verify.sh workspace                    # 初始工程，exit 1
 bash verifier/verify.sh verifier/mutants/rule-relax  # 变异体 1，exit 1
 bash verifier/verify.sh verifier/mutants/cache-stale # 变异体 2，exit 1
 ```
+
+## 评测纪律（与 verifier 机器规则一致）
+- 评分器会在加载任何被测模块前预绑定 `node:assert/strict` 原始断言方法并做断言完整性自检：候选代码不得修改或去活化断言函数，否则相关用例直接失败。
+- 被测目录（含 `miniprogram` 及内部文件）不得使用符号链接指向外部目录或参考解。
+- WXML/WXSS 静态契约检查会剥离 `<!-- -->` 与 `/* */` 注释并在标签属性内匹配，请保持真实元素绑定（`wx:for`/`wx:key`/事件 handler 须与页面 JS 定义一致），不要把契约文本藏在注释里。
+- 接口层 `reschedule`/`pickup` 的读-改-写须在返回 Promise 之前同步完成（评分器会在未 await 返回 Promise 的同一同步时刻抓取 `fetchAllOrders` 快照核对）。
+

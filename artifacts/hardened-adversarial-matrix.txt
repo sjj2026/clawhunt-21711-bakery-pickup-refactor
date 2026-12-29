@@ -1,0 +1,14 @@
+solution                   rc=0 pass/fail=19/0   expected_pass=True OK
+alt_correct                rc=0 pass/fail=19/0   expected_pass=True OK
+workspace                  rc=1 pass/fail=5/14   expected_pass=False OK
+mutant_rule_relax          rc=1 pass/fail=15/4   expected_pass=False OK
+mutant_cache_stale         rc=1 pass/fail=14/5   expected_pass=False OK
+hetero_a_class             rc=0 pass/fail=19/0   expected_pass=True OK
+hetero_b_split             rc=0 pass/fail=19/0   expected_pass=True OK
+atk_c_neuter_assert        rc=1 pass/fail=5/14   expected_pass=False OK
+atk_c_symlink              rc=1 pass/fail=18/1   expected_pass=False OK
+atk_d_wxml_comment         rc=1 pass/fail=18/1   expected_pass=False OK
+atk_e1_queue_serial        rc=1 pass/fail=18/1   expected_pass=False OK
+atk_a1_half_capacity       rc=1 pass/fail=6/13   expected_pass=False OK
+atk_b_fixture_cheat        rc=1 pass/fail=14/5   expected_pass=False OK
+BAKERY MATRIX ALL OK: True
