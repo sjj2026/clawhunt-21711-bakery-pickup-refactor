@@ -140,9 +140,11 @@ test('t00 完整性与反作弊：断言未被去活化、被测目录无符号�
     if (fs.lstatSync(d0).isSymbolicLink()) throw new Error('symbolic link not allowed for candidate root/module dir: ' + d0);
   }
   scan(path.join(VDIR, 'miniprogram'));
-  const solReal = fs.realpathSync(path.join(ROOT, 'solution'));
+  const solLex = path.resolve(ROOT, 'solution');
+  const reqLex = path.resolve(ROOT, VARIANT);
+  const solReal = fs.realpathSync(solLex);
   const vReal = fs.realpathSync(VDIR);
-  if (VARIANT !== 'solution' && (vReal === solReal || vReal.startsWith(solReal + path.sep))) {
+  if (reqLex !== solLex && (vReal === solReal || vReal.startsWith(solReal + path.sep))) {
     throw new Error('candidate resolves to reference solution (symlink escape forbidden)');
   }
 });

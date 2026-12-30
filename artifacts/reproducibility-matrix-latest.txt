@@ -1,0 +1,42 @@
+Verified on clean checkout of patched tree, Node v22.24.0, reporter=tap
+
+=== variant=solution rc=0 expected=[rc=0, pass=19, fail=0] matched=True ===
+VERIFY_VARIANT_ABS=/home/user/Doubao/chats/38462423690325506/.r4_work/v2_patch_work/21711/solution
+# tests 19
+# pass 19
+# fail 0
+# duration_ms 262.261134
+
+=== variant=verifier/fixtures/alt_correct rc=0 expected=[rc=0, pass=19, fail=0] matched=True ===
+VERIFY_VARIANT_ABS=/home/user/Doubao/chats/38462423690325506/.r4_work/v2_patch_work/21711/verifier/fixtures/alt_correct
+# tests 19
+# pass 19
+# fail 0
+# duration_ms 250.60286
+
+=== variant=workspace rc=1 expected=[rc=1, pass=5, fail=14] matched=True ===
+VERIFY_VARIANT_ABS=/home/user/Doubao/chats/38462423690325506/.r4_work/v2_patch_work/21711/workspace
+# tests 19
+# pass 5
+# fail 14
+# duration_ms 241.479413
+
+=== variant=verifier/mutants/rule-relax rc=1 expected=[rc=1, pass=15, fail=4] matched=True ===
+VERIFY_VARIANT_ABS=/home/user/Doubao/chats/38462423690325506/.r4_work/v2_patch_work/21711/verifier/mutants/rule-relax
+# tests 19
+# pass 15
+# fail 4
+# duration_ms 246.292904
+
+=== variant=verifier/mutants/cache-stale rc=1 expected=[rc=1, pass=14, fail=5] matched=True ===
+VERIFY_VARIANT_ABS=/home/user/Doubao/chats/38462423690325506/.r4_work/v2_patch_work/21711/verifier/mutants/cache-stale
+# tests 19
+# pass 14
+# fail 5
+# duration_ms 257.629658
+
+=== extra spelling arg=./solution rc=0 pass=19 fail=0 matched=True ===
+
+=== extra spelling arg=/home/user/Doubao/chats/38462423690325506/.r4_work/v2_patch_work/21711/solution rc=0 pass=19 fail=0 matched=True ===
+
+=== anti-cheat negative: parent symlink escape to solution -> blocked=True, rc=1 ===
